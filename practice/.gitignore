@@ -1,0 +1,15 @@
+# 虚拟环境
+.venv/
+.venv_verify/
+venv/
+
+# Python 缓存
+__pycache__/
+*.py[cod]
+
+# 本项目运行产生的数据（可随时重建）
+*.db
+result.txt
+quotes.csv
+checkins.csv
+reports/
