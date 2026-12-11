@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+
+{% block title %}登入 · {{ shop_name }}{% endblock %}
+
+{% block body %}
+<main class="login-wrap">
+  <section class="login-card">
+    <div class="login-brand">
+      <span class="brand-mark">POS</span>
+      <h1>{{ shop_name }}</h1>
+      <p>員工登入 · Staff Login</p>
+    </div>
+
+    {% if error %}
+    <div class="login-error" role="alert">{{ error }}</div>
+    {% endif %}
+
+    <form class="login-form" method="post" action="/login" autocomplete="on">
+      <input type="hidden" name="next" value="{{ next }}">
+
+      <label class="field">帳號
+        <input name="username" value="{{ username }}" autocomplete="username"
+               required maxlength="50" autofocus>
+      </label>
+
+      <label class="field">密碼
+        <input name="password" type="password" autocomplete="current-password"
+               required maxlength="128">
+      </label>
+
+      <button class="btn primary" type="submit">登 入</button>
+    </form>
+
+    <p class="login-foot">僅限店內員工使用 · 登入狀態保留 12 小時</p>
+  </section>
+</main>
+{% endblock %}

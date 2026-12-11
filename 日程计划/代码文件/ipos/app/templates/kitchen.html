@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+
+{% block title %}{{ shop_name }} · 廚房{% endblock %}
+
+{% block body %}
+<header class="topbar">
+  <div class="brand">
+    <span class="brand-mark">KDS</span>
+    <div>
+      <h1>{{ shop_name }}</h1>
+      <p>廚房出餐屏</p>
+    </div>
+  </div>
+  <nav class="topnav">
+    <a href="/" target="_blank" rel="noopener">點餐屏 ↗</a>
+    {% if user %}
+    <span class="user-chip">
+      <b>{{ user.display_name or user.username }}</b>
+      <form method="post" action="/logout"><button class="linklike" type="submit">登出</button></form>
+    </span>
+    {% endif %}
+    <span class="clock" id="clock"></span>
+  </nav>
+</header>
+
+<main class="kds">
+  <div class="kds-cols">
+    <section class="col">
+      <h3>待處理 <span id="count-pending">0</span></h3>
+      <div id="col-pending"></div>
+    </section>
+    <section class="col">
+      <h3>製作中 <span id="count-cooking">0</span></h3>
+      <div id="col-cooking"></div>
+    </section>
+    <section class="col">
+      <h3>待取餐 <span id="count-ready">0</span></h3>
+      <div id="col-ready"></div>
+    </section>
+  </div>
+</main>
+
+<div class="toast" id="toast"></div>
+{% endblock %}
+
+{% block scripts %}
+<script src="/static/kitchen.js"></script>
+{% endblock %}

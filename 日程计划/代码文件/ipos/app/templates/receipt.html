@@ -1,0 +1,79 @@
+{% extends "base.html" %}
+
+{% block title %}小票 · {{ order.order_no }}{% endblock %}
+
+{% block body %}
+<div class="topbar no-print">
+  <div class="brand">
+    <span class="brand-mark">收據</span>
+    <div>
+      <h1>{{ order.order_no }}</h1>
+      <p>取餐號 {{ order.token_no }}</p>
+    </div>
+  </div>
+  <nav class="topnav">
+    <a href="/" rel="noopener">返回點餐</a>
+    <button class="btn primary small" type="button" onclick="window.print()">列印</button>
+  </nav>
+</div>
+
+<div class="receipt-wrap">
+  <div class="receipt">
+    <div class="center">
+      <h2>{{ shop_name }}</h2>
+      <div>{{ shop_address }}</div>
+      <div>電話 {{ shop_phone }}</div>
+    </div>
+
+    <div class="hr"></div>
+    <div class="token">{{ order.token_no }}</div>
+    <div class="center">
+      單號 {{ order.order_no }}<br>
+      {{ order.created_at }}<br>
+      {% if order.channel == 'dine_in' %}堂食{% else %}外賣{% endif %}
+    </div>
+    <div class="hr"></div>
+
+    {# 必须写 order['items']：字典自带的 items 方法会被 Jinja 优先取到 #}
+    <table>
+      {% for line in order['items'] %}
+      <tr>
+        <td>{{ line.name_snapshot }}</td>
+        <td class="right">{{ line.qty }} × {{ line.unit_price_cents|money }}</td>
+      </tr>
+      <tr>
+        <td></td>
+        <td class="right">{{ line.line_total_cents|money }}</td>
+      </tr>
+      {% endfor %}
+    </table>
+
+    <div class="hr"></div>
+    <table>
+      <tr><td>小計</td><td class="right">{{ order.subtotal_cents|money }}</td></tr>
+      {% if order.service_charge_cents > 0 %}
+      <tr><td>加一服務費</td><td class="right">{{ order.service_charge_cents|money }}</td></tr>
+      {% endif %}
+      <tr>
+        <td class="big">應收</td>
+        <td class="right big">{{ order.total_cents|money }}</td>
+      </tr>
+    </table>
+
+    <div class="hr"></div>
+    <div>
+      付款：
+      {% if order.payment_method == 'cash' %}現金
+      {% elif order.payment_method == 'octopus' %}八達通
+      {% else %}信用卡{% endif %}
+    </div>
+    {% if order.note %}<div>備註：{{ order.note }}</div>{% endif %}
+
+    <div class="hr"></div>
+    <div class="center">
+      多謝惠顧 · Thank You<br>
+      請保留此單據
+    </div>
+  </div>
+</div>
+{% endblock %}

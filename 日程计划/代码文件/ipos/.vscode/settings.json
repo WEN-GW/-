@@ -1,0 +1,25 @@
+{
+  "python.defaultInterpreterPath": "D:\\IPOS点餐网页版\\ipos\\.venv\\Scripts\\python.exe",
+  "python.terminal.activateEnvironment": true,
+  "python.terminal.activateEnvInCurrentTerminal": true,
+  "python.languageServer": "None",
+  "files.encoding": "utf8",
+  "files.eol": "\r\n",
+
+  "terminal.integrated.defaultProfile.windows": "PowerShell",
+  "terminal.integrated.profiles.windows": {
+    "PowerShell": {
+      "source": "PowerShell",
+      "icon": "terminal-powershell",
+      "args": ["-NoLogo", "-NoExit", "-ExecutionPolicy", "Bypass"]
+    },
+    "Command Prompt": {
+      "path": "C:\\Windows\\System32\\cmd.exe",
+      "icon": "terminal-cmd"
+    },
+    "Git Bash": {
+      "path": "D:\\Program Files\\Git\\bin\\bash.exe",
+      "icon": "terminal-git-bash"
+    }
+  }
+}

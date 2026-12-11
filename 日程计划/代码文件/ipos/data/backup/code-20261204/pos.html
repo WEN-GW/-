@@ -1,0 +1,86 @@
+{% extends "base.html" %}
+
+{% block title %}{{ shop_name }} · 點餐{% endblock %}
+
+{% block body %}
+<header class="topbar">
+  <div class="brand">
+    <span class="brand-mark">POS</span>
+    <div>
+      <h1>{{ shop_name }}</h1>
+      <p>{{ shop_name_en }}</p>
+    </div>
+  </div>
+  <nav class="topnav">
+    <a href="/kitchen" target="_blank" rel="noopener">廚房屏 ↗</a>
+    <span class="clock" id="clock"></span>
+  </nav>
+</header>
+
+<main class="layout">
+  <section class="menu-pane">
+    <div class="tabs" id="tabs"></div>
+    <div class="grid" id="grid"></div>
+  </section>
+
+  <aside class="cart-pane">
+    <div class="cart-head">
+      <h2>本單</h2>
+      <span class="badge" id="cart-count">0 件</span>
+    </div>
+
+    <div class="channel">
+      <button class="ch-btn is-active" data-channel="dine_in" type="button">堂食</button>
+      <button class="ch-btn" data-channel="takeaway" type="button">外賣</button>
+    </div>
+
+    <ul class="cart-list" id="cart-list"></ul>
+    <div class="cart-empty" id="cart-empty">尚未加入任何餐點</div>
+
+    <div class="sums">
+      <div class="sum-row"><span>小計</span><b id="subtotal">HK$0.00</b></div>
+      <div class="sum-row" id="service-row">
+        <span>加一服務費 {{ service_pct }}%</span><b id="service">HK$0.00</b>
+      </div>
+      <div class="sum-row total"><span>應收</span><b id="total">HK$0.00</b></div>
+    </div>
+
+    <label class="field">備註
+      <input id="note" maxlength="100" placeholder="例：少甜、走冰、分開上">
+    </label>
+
+    <label class="field">付款方式
+      <select id="payment">
+        <option value="cash">現金</option>
+        <option value="octopus">八達通</option>
+        <option value="credit_card">信用卡</option>
+      </select>
+    </label>
+
+    <div class="actions">
+      <button class="btn ghost" id="clear-btn" type="button">清空</button>
+      <button class="btn primary" id="submit-btn" type="button" disabled>落 單</button>
+    </div>
+  </aside>
+</main>
+
+<div class="modal" id="modal" hidden>
+  <div class="modal-card">
+    <div class="label">取 餐 號</div>
+    <div class="token" id="modal-token">A000</div>
+    <div class="meta" id="modal-meta"></div>
+    <div class="modal-actions">
+      <button class="btn ghost" id="modal-close" type="button" style="flex:1">繼續點餐</button>
+      <button class="btn primary" id="modal-print" type="button" style="flex:1">列印小票</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+{% endblock %}
+
+{% block scripts %}
+{# 服务费率由后端注入，前端不用写死 #}
+<script>window.IPOS = { servicePct: {{ service_pct }} };</script>
+<script src="/static/pos.js"></script>
+{% endblock %}
