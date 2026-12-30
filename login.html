@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>用户登录页面</title>
+  <!-- 通过 CDN 引入 Vue 3 -->
+  <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+  <style>
+    body {
+      font-family: Arial, "Microsoft YaHei", sans-serif;
+      margin-top: 80px;
+    }
+    .login-item {
+      margin: 100px 0;
+    }
+    .login-item input {
+      padding: 4px 8px;
+      width: 160px;
+    }
+  </style>
+</head>
+<body>
+
+  <div id="Application" style="text-align: center;">
+    <!-- 标题 -->
+    <h1>{{ title }}</h1>
+
+    <!-- 创建账号和密码输入组件 -->
+    <div v-if="noLogin" class="login-item">
+      账号: <input v-model="userName" type="text" placeholder="请输入账号" @keyup.enter="click" />
+    </div>
+    <div v-if="noLogin" class="login-item">
+      密码: <input v-model="password" type="password" placeholder="请输入密码" @keyup.enter="click" />
+    </div>
+
+    <!-- “登录/注销”按钮 -->
+    <div
+      v-on:click="click"
+      style="
+        border-radius: 30px;
+        width: 500px;
+        margin: 20px auto;
+        padding: 6px 0;
+        color: white;
+        background-color: #a2c948;
+        cursor: pointer;
+        user-select: none;
+      "
+    >
+      {{ buttonTitle }}
+    </div>
+  </div>
+
+  <script>
+    const { createApp, ref } = Vue
+
+    const config = {
+      setup() {
+        // 定义页面时所需要的数据
+        const title = ref("欢迎您：未登录")
+        const noLogin = ref(true)
+        const userName = ref("")
+        const password = ref("")
+        const buttonTitle = ref("登录")
+
+        // 定义“登录/注销”按钮的点击方法
+        const click = function () {
+          if (noLogin.value) {
+            login()
+          } else {
+            logout()
+          }
+        }
+
+        // 执行登录动作的函数
+        const login = () => {
+          const name = userName.value.trim()
+          const pwd = password.value.trim()
+
+          // 判断账号和密码是否为空
+          if (name.length > 0 && pwd.length > 0) {
+            // 登录提示后刷新页面状态
+            alert(`userName:${name} password:${pwd}`)
+            noLogin.value = false
+            title.value = `欢迎您:${name}`
+            buttonTitle.value = "注销"
+            userName.value = ""
+            password.value = ""
+          } else {
+            alert("请输入账号密码")
+          }
+        }
+
+        // 执行登出动作的函数
+        const logout = () => {
+          // 清空登录数据
+          noLogin.value = true
+          title.value = "欢迎您:未登录"
+          buttonTitle.value = "登录"
+          userName.value = ""
+          password.value = ""
+        }
+
+        return { title, noLogin, userName, password, buttonTitle, click }
+      }
+    }
+
+    // 创建应用实例
+    const app = createApp(config)
+    // 挂载应用到指定标签元素
+    app.mount("#Application")
+  </script>
+
+</body>
+</html>
