@@ -10,6 +10,9 @@ Thumbs.db
 desktop.ini
 .DS_Store
 
+# Node 依赖（体积大，不入库）
+node_modules/
+
 # Excel 打开文件时产生的临时锁文件
 ~$*
 *.tmp
